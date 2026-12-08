@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080b10">
+    <meta name="description" content="Turn vague project requests into a clear, evidence-backed draft brief.">
+    <title>Spell It Out — project brief checker</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Spell It Out home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Spell It Out</span>
+      </a>
+      <span class="privacy-label"><span aria-hidden="true">●</span> Stays on this device</span>
+    </header>
+
+    <main class="page">
+      <section class="intro">
+        <div class="intro-main">
+          <p class="eyebrow">A SMALL TOOL FOR CLEARER PROJECTS</p>
+          <h1>What did they <span>actually ask for?</span></h1>
+          <p class="intro-copy">Paste the message. See what is settled, what needs a conversation, and what to ask before you begin.</p>
+        </div>
+        <aside class="principle" aria-label="How Spell It Out works">
+          <span class="principle-label">THE WORKING RULE</span>
+          <p>If it isn't in the request, it isn't a fact.</p>
+          <span class="principle-note">Every finding points back to the client's words.</span>
+        </aside>
+      </section>
+
+      <section class="workspace" aria-label="Project request analysis">
+        <div class="input-card card">
+          <div class="card-heading">
+            <div>
+              <p class="step-label">01 <span>·</span> REQUEST</p>
+              <h2>Paste the client's message</h2>
+            </div>
+            <button class="text-button" id="example-button" type="button">Load an example</button>
+          </div>
+          <label class="sr-only" for="request-input">Paste a project request</label>
+          <textarea id="request-input" placeholder="For example: Build a modern website for our bakery quickly. We need online ordering and I'll provide the photos."></textarea>
+          <div class="input-footer">
+            <span id="word-count">0 / 2,000 words</span>
+            <button class="primary-button" id="analyse-button" type="button">
+              Analyse request <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p class="input-status" id="input-status" role="status" aria-live="polite"></p>
+          <p class="privacy-note"><span aria-hidden="true">🔒</span> Your text stays in this browser. It is not uploaded, saved, or logged.</p>
+        </div>
+
+        <section class="results card" id="results" aria-labelledby="results-title" hidden>
+          <div class="results-heading">
+            <div>
+              <p class="step-label">02 <span>·</span> REVIEW</p>
+              <h2 id="results-title">Review the request</h2>
+            </div>
+            <div class="heading-actions">
+              <button class="secondary-button" id="print-button" type="button">Print</button>
+              <button class="secondary-button" id="export-button" type="button">Export .md</button>
+            </div>
+          </div>
+
+          <div class="results-grid">
+            <aside class="source-panel">
+              <div class="source-heading">
+                <h3>Original request</h3>
+                <span>Click a finding to locate its words</span>
+              </div>
+              <textarea id="source-text" aria-label="Original request text" readonly></textarea>
+            </aside>
+
+            <div class="review-panel">
+              <div class="tabs" role="tablist" aria-label="Review sections">
+                <button class="tab active" id="tab-findings" type="button" role="tab" aria-selected="true" aria-controls="panel-findings" data-panel="findings">Findings <span id="finding-count">0</span></button>
+                <button class="tab" id="tab-brief" type="button" role="tab" aria-selected="false" aria-controls="panel-brief" data-panel="brief">Draft brief</button>
+                <button class="tab" id="tab-questions" type="button" role="tab" aria-selected="false" aria-controls="panel-questions" data-panel="questions">Questions</button>
+              </div>
+
+              <section class="tab-panel" id="panel-findings" role="tabpanel" aria-labelledby="tab-findings">
+                <div class="legend" aria-label="Finding labels">
+                  <span><i class="dot confirmed"></i> Confirmed</span>
+                  <span><i class="dot unclear"></i> Unclear</span>
+                  <span><i class="dot missing"></i> Missing</span>
+                </div>
+                <div id="findings-list" class="findings-list"></div>
+              </section>
+
+              <section class="tab-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief" hidden>
+                <p class="panel-note">Draft only. Confirm details with your client before work starts.</p>
+                <label class="editor-label" for="brief-editor">Project brief</label>
+                <textarea class="editor" id="brief-editor" rows="9"></textarea>
+                <label class="editor-label checklist-label" for="checklist-editor">Checklist</label>
+                <textarea class="editor" id="checklist-editor" rows="7"></textarea>
+                <button class="secondary-button copy-button" type="button" data-copy="brief">Copy brief &amp; checklist</button>
+              </section>
+
+              <section class="tab-panel" id="panel-questions" role="tabpanel" aria-labelledby="tab-questions" hidden>
+                <p class="panel-note">These are ordered by how much they affect scope and getting started. Edit before sending.</p>
+                <label class="sr-only" for="questions-editor">Questions for the client</label>
+                <textarea class="editor" id="questions-editor" rows="14"></textarea>
+                <button class="secondary-button copy-button" type="button" data-copy="questions">Copy questions</button>
+              </section>
+              <p class="live-status" id="live-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <footer>
+        <span>Spell It Out</span>
+        <span>A rule-based first draft. You make the final call.</span>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
