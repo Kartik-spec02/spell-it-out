@@ -40,6 +40,23 @@
             </div>
             <button class="text-button" id="example-button" type="button">Load an example</button>
           </div>
+          <div class="template-controls">
+            <label for="template-select">Start with a project template</label>
+            <select id="template-select">
+              <option value="general">General project</option>
+              <option value="website">Website</option>
+              <option value="mobile">Mobile app</option>
+              <option value="ecommerce">Online store</option>
+              <option value="design">Brand or design</option>
+              <option value="custom">Custom categories</option>
+            </select>
+            <p id="template-description">All categories are included. Choose only the questions relevant to this request.</p>
+            <fieldset class="category-fieldset">
+              <legend>Review these categories</legend>
+              <div id="category-options" class="category-options" aria-describedby="category-status"></div>
+            </fieldset>
+            <p id="category-status" class="input-status" role="status" aria-live="polite"></p>
+          </div>
           <label class="sr-only" for="request-input">Paste a project request</label>
           <textarea id="request-input" placeholder="For example: Build a modern website for our bakery quickly. We need online ordering and I'll provide the photos."></textarea>
           <div class="input-footer">
@@ -59,25 +76,27 @@
               <h2 id="results-title">Review the request</h2>
             </div>
             <div class="heading-actions">
-              <button class="secondary-button" id="print-button" type="button">Print</button>
+              <button class="secondary-button" id="print-button" type="button">Print / Save PDF</button>
               <button class="secondary-button" id="export-button" type="button">Export .md</button>
             </div>
           </div>
+          <p class="print-note">Print includes your current edits and review decisions. In the print dialog, choose “Save as PDF”.</p>
+          <h1 class="print-title">Spell It Out — project review</h1>
 
           <div class="results-grid">
             <aside class="source-panel">
               <div class="source-heading">
                 <h3>Original request</h3>
-                <span>Click a finding to locate its words</span>
+                <span>Evidence is highlighted inline</span>
               </div>
-              <textarea id="source-text" aria-label="Original request text" readonly></textarea>
+              <pre id="source-text" aria-label="Original request with highlighted evidence" tabindex="0"></pre>
             </aside>
 
             <div class="review-panel">
               <div class="tabs" role="tablist" aria-label="Review sections">
-                <button class="tab active" id="tab-findings" type="button" role="tab" aria-selected="true" aria-controls="panel-findings" data-panel="findings">Findings <span id="finding-count">0</span></button>
-                <button class="tab" id="tab-brief" type="button" role="tab" aria-selected="false" aria-controls="panel-brief" data-panel="brief">Draft brief</button>
-                <button class="tab" id="tab-questions" type="button" role="tab" aria-selected="false" aria-controls="panel-questions" data-panel="questions">Questions</button>
+                <button class="tab active" id="tab-findings" type="button" role="tab" tabindex="0" aria-selected="true" aria-controls="panel-findings" data-panel="findings">Findings <span id="finding-count">0</span></button>
+                <button class="tab" id="tab-brief" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-brief" data-panel="brief">Draft brief</button>
+                <button class="tab" id="tab-questions" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-questions" data-panel="questions">Questions</button>
               </div>
 
               <section class="tab-panel" id="panel-findings" role="tabpanel" aria-labelledby="tab-findings">
@@ -115,6 +134,7 @@
         <span>A rule-based first draft. You make the final call.</span>
       </footer>
     </main>
+    <script src="analysis.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

@@ -1,0 +1,27 @@
+[
+  {
+    "name": "complete small-business website request",
+    "request": "Build a website for our independent bookstore. Customers can browse the catalogue and place orders. The launch is on 15 July. I'll provide the copy and photos. It must use Shopify and work on mobile. Success means 20 orders each week and approval from the store owner. The budget is $4,000.",
+    "expectedConfirmed": ["deliverables", "functionality", "audience", "timeline", "responsibilities", "constraints", "acceptance", "budget"]
+  },
+  {
+    "name": "product brief with time-bound criteria",
+    "request": "Create a mobile app for teachers. Staff can upload lesson plans. We will send the content. Deliver in 6 weeks and pass accessibility testing on iOS.",
+    "expectedConfirmed": ["deliverables", "functionality", "audience", "timeline", "responsibilities", "constraints", "acceptance"]
+  },
+  {
+    "name": "vague language is not treated as a confirmed deadline",
+    "request": "We want a modern, intuitive experience completed soon. Please review the invitation and contact me when convenient.",
+    "expectedConfirmed": []
+  },
+  {
+    "name": "unrelated request should not imply a project scope",
+    "request": "Please review the invitation and contact me when convenient.",
+    "expectedConfirmed": []
+  },
+  {
+    "name": "delivery wording is not mistaken for product functionality",
+    "request": "We need to ship the product by 15 July.",
+    "expectedConfirmed": ["timeline"]
+  }
+]
