@@ -116,7 +116,10 @@ function createFinding(finding, index) {
   button.type = "button";
   button.className = "finding";
   button.dataset.findingIndex = String(index);
-  button.setAttribute("aria-label", `${finding.title}${finding.evidence ? `. Evidence: ${finding.evidence}` : ""}. Locate evidence in the original request.`);
+  const navigationLabel = finding.start >= 0
+    ? "Locate evidence in the original request."
+    : "No matching source phrase was found.";
+  button.setAttribute("aria-label", `${finding.title}${finding.evidence ? `. Evidence: ${finding.evidence}` : ""}. ${navigationLabel}`);
 
   const top = document.createElement("span");
   top.className = "finding-top";
@@ -410,7 +413,12 @@ requestInput.addEventListener("input", () => {
 });
 
 templateSelect.addEventListener("change", () => {
-  if (templateSelect.value !== "custom") selectTemplate(templateSelect.value);
+  if (templateSelect.value === "custom") {
+    templateDescription.textContent = "Choose the categories that fit this request. No client facts are added.";
+    categoryStatus.textContent = "";
+    return;
+  }
+  selectTemplate(templateSelect.value);
 });
 selectTemplate(templateSelect.value);
 analyseButton.addEventListener("click", analyse);
