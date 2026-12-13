@@ -405,6 +405,30 @@ function removePrintMirrors() {
   document.querySelectorAll(".print-editor").forEach((mirror) => mirror.remove());
 }
 
+function startOver() {
+  if (!window.confirm("Start over? This clears the request, findings, and your edits.")) return;
+
+  requestInput.value = "";
+  requestInput.dispatchEvent(new Event("input"));
+  selectTemplate("general");
+  templateSelect.value = "general";
+  currentFindings = [];
+  currentCategoryKeys = [];
+  currentTemplateKey = "general";
+  sourceText.dataset.request = "";
+  sourceText.replaceChildren();
+  findingsList.replaceChildren();
+  findingCount.textContent = "0";
+  briefEditor.value = "";
+  checklistEditor.value = "";
+  questionsEditor.value = "";
+  inputStatus.textContent = "";
+  categoryStatus.textContent = "";
+  results.hidden = true;
+  liveStatus.textContent = "Review cleared. Start a new request when ready.";
+  requestInput.focus();
+}
+
 requestInput.addEventListener("input", () => {
   const words = countWords(requestInput.value);
   document.querySelector("#word-count").textContent = `${words.toLocaleString()} / ${MAX_WORDS.toLocaleString()} words`;
@@ -466,6 +490,7 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
 
 document.querySelector("#export-button").addEventListener("click", exportMarkdown);
 document.querySelector("#print-button").addEventListener("click", () => window.print());
+document.querySelector("#start-over-button").addEventListener("click", startOver);
 window.addEventListener("beforeprint", createPrintMirrors);
 window.addEventListener("afterprint", removePrintMirrors);
 

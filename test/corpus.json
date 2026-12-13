@@ -23,5 +23,40 @@
     "name": "delivery wording is not mistaken for product functionality",
     "request": "We need to ship the product by 15 July.",
     "expectedConfirmed": ["timeline"]
+  },
+  {
+    "name": "learning platform with explicit school requirements",
+    "request": "Build a web app for teachers. Staff can upload lesson plans. The school team will provide the content. Launch within 5 weeks. It must use WordPress. Completion requires approval by the principal. The budget is $6,000.",
+    "expectedConfirmed": ["deliverables", "functionality", "audience", "timeline", "responsibilities", "constraints", "acceptance", "budget"]
+  },
+  {
+    "name": "consulting dashboard with stated responsibility",
+    "request": "Create a dashboard for business owners. Users can filter reports. The client provides the data. Deliver by September 2026. Build with React. Sign-off is required from the project owner. Budget: $10,000.",
+    "expectedConfirmed": ["deliverables", "functionality", "audience", "timeline", "responsibilities", "constraints", "acceptance", "budget"]
+  },
+  {
+    "name": "newsletter request across project facets",
+    "request": "Create a newsletter for customers. It must support registration. We will write the copy. Send the first issue by October 2026. Use Mailchimp. Success means 100 subscribers and approval by the marketing manager. Budget is $500.",
+    "expectedConfirmed": ["deliverables", "functionality", "audience", "timeline", "responsibilities", "constraints", "acceptance", "budget"]
+  },
+  {
+    "name": "mobile app with measurable acceptance criteria",
+    "request": "Create a mobile app for patients. The app must include appointment booking. Patients can view appointments. We will provide the content. Ship in 8 weeks. It must work on iOS and Android. Success means 90 percent of patients can book successfully. Budget: $18,000.",
+    "expectedConfirmed": ["deliverables", "functionality", "audience", "timeline", "responsibilities", "constraints", "acceptance", "budget"]
+  },
+  {
+    "name": "brand design request without feature assumptions",
+    "request": "Create a logo and brand guide for a community cafe. Customers are the primary audience. We will provide existing photos. Deliver by 10 October 2026. The owner will approve the final files. Budget: $2,500.",
+    "expectedConfirmed": ["deliverables", "audience", "timeline", "responsibilities", "acceptance", "budget"]
+  },
+  {
+    "name": "simple output request does not imply other facets",
+    "request": "Please prepare a report on last quarter's sales.",
+    "expectedConfirmed": ["deliverables"]
+  },
+  {
+    "name": "relative deadlines remain unclear instead of confirmed",
+    "request": "Build a portal and have it ready by the end of next month.",
+    "expectedConfirmed": ["deliverables"]
   }
 ]

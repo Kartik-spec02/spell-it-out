@@ -20,6 +20,7 @@ node --test test\analyzer.test.js
 - Review Confirmed, Unclear, and Missing findings with the rule explanation and matched evidence.
 - Navigate to highlighted evidence in the original request.
 - Mark findings resolved or reopen them; decisions appear in the export and print view.
+- Start over with confirmation to clear the request, findings, and edited drafts before beginning another review.
 - Edit the generated brief, checklist, and prioritized questions; copy them or export a Markdown review.
 - Print or save a PDF containing the source, findings, decisions, and current editor contents.
 - Use keyboard-operable tabs, buttons, category controls, and evidence highlights, with text labels alongside colour.
@@ -33,7 +34,7 @@ Analysis uses conservative regular-expression rules. Each confirmed finding link
 
 ## Tests
 
-`test/corpus.json` is a small labeled set of realistic and negative requests. The test reports true positives, false positives, missed confirmed categories, precision, and recall against the expected categories. Current corpus result: 16 true positives, 0 false positives, and 0 missed confirmations (100% precision and recall on this small corpus). This is a regression baseline, not evidence of accuracy on every kind of request.
+`test/corpus.json` contains 12 labeled realistic and negative requests. The test reports true positives, false positives, missed confirmed categories, precision, and recall against the expected categories. Current corpus result: 56 true positives, 0 false positives, and 0 missed confirmations (100% precision and recall on this small corpus). This is a regression baseline, not evidence of accuracy on every kind of request.
 
 Run the tests with:
 
@@ -43,9 +44,9 @@ node --test test\analyzer.test.js
 
 ## Round 3 improvements
 
-1. Broadened phrase coverage and added a transparent rule/evidence explanation. Added a labeled corpus that measures false positives and missed confirmed categories.
+1. Broadened phrase coverage, made relative deadlines explicitly unclear, and added a transparent rule/evidence explanation. Expanded the labeled corpus to measure false positives and missed confirmed categories.
 2. Added General, Website, Mobile app, Online store, and Brand or design starting templates, plus configurable category checkboxes. Templates select questions only and never invent project facts.
-3. Added inline evidence highlighting/navigation, per-finding resolution states, keyboard navigation for tabs, and a print/PDF handoff that includes the user's current edits and decisions.
+3. Added inline evidence highlighting/navigation, per-finding resolution states, keyboard navigation for tabs, a confirmed Start over action, and a print/PDF handoff that includes the user's current edits and decisions.
 
 ## Product roadmap
 

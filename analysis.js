@@ -22,7 +22,7 @@
       question: "What specific deliverables and parts are in scope?",
       priority: 1,
       rule: "Looks for named outputs such as websites, apps, designs, documents, and integrations.",
-      pattern: /\b(?:website|web site|webpage|web page|landing page|web app|application|mobile app|app|software|logo|brand(?:ing)?|design|mock[- ]?up|prototype|report|dashboard|presentation|video|store|e-?commerce|api|integration|plugin|document|campaign|course|podcast|newsletter|wireframe|pages?|deliverables?)\b/i
+      pattern: /\b(?:website|web site|webpage|web page|landing page|web app|application|mobile app|app|software|platform|portal|tool|logo|brand(?:ing)?|design|mock[- ]?up|prototype|report|dashboard|presentation|video|store|e-?commerce|api|integration|plugin|document|campaign|course|podcast|newsletter|wireframe|pages?|deliverables?)\b/i
     },
     {
       key: "functionality",
@@ -40,7 +40,7 @@
       question: "Who is the intended audience or primary user?",
       priority: 3,
       rule: "Looks for a named audience, user group, or customer group.",
-      pattern: /\b(?:target audience|intended audience|primary users?|customers?|clients?|end users?|visitors?|students?|employees?|staff|members|for (?:the )?(?:public|children|families|businesses|patients|teachers|developers|designers|beginners|subscribers))\b/i
+      pattern: /\b(?:target audience|intended audience|primary users?|customers?|clients?|end users?|visitors?|students?|employees?|staff|members|business owners|managers|administrators|volunteers|donors|patients|caregivers|parents|teachers|for (?:the )?(?:public|children|families|businesses|patients|teachers|developers|designers|beginners|subscribers))\b/i
     },
     {
       key: "timeline",
@@ -49,8 +49,8 @@
       question: "What is the target delivery date, and are there any review milestones?",
       priority: 4,
       rule: "Looks for dates, durations, deadlines, milestones, or launch timing.",
-      pattern: /\b(?:within|in)\s+\d+\s+(?:days?|weeks?|months?)\b|\b(?:by|before|on)\s+(?:\d{1,2}(?:st|nd|rd|th)?\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december)(?:\s+\d{1,2})?(?:,?\s+20\d{2})?\b|\b(?:by|before|on)\s+\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?\b|\b(?:deadline|due date|due|launch|deliver(?:y|ed)?|ready|week|month|day|january|february|march|april|may|june|july|august|september|october|november|december|20\d{2})\b|\b\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?\b/i,
-      vaguePattern: /\b(?:quickly|soon|asap|urgent|as soon as possible)\b/i
+      pattern: /\b(?:within|in)\s+\d+\s+(?:business\s+)?(?:days?|weeks?|months?)\b|\b(?:by|before|on)\s+(?:\d{1,2}(?:st|nd|rd|th)?\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december)(?:\s+\d{1,2})?(?:,?\s+20\d{2})?\b|\b(?:by|before|on)\s+\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?\b|\b\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?\b|\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+20\d{2}\b/i,
+      vaguePattern: /\b(?:by the end of next month|by next week|by next month|quickly|soon|asap|urgent|as soon as possible|next week|next month|later this week|later this month|end of (?:this|next) (?:week|month|quarter)|early next month|in a few (?:days?|weeks?|months?)|by (?:eod|end of day|close of business))\b/i
     },
     {
       key: "responsibilities",
@@ -59,7 +59,7 @@
       question: "Who will provide the copy, images, and any other materials needed?",
       priority: 5,
       rule: "Looks for who will provide, create, write, supply, or own project materials.",
-      pattern: /\b(?:i|we|you|client|team|they)(?:['’]ll)?\s+(?:(?:will|can|must|should|need to|are responsible for)\s+)?(?:provide|supply|handle|write|create|deliver|send|prepare)\b|\b(?:provided|supplied|written|created|sent|prepared)\s+by\b|\b(?:assets|content|copy|images?|photos?|materials?)\s+(?:will come from|provided by|supplied by)\b|\bresponsible for\b/i
+      pattern: /\b(?:i|we|you|client|team|they)(?:['’]ll)?\s+(?:(?:will|can|must|should|need to|are responsible for)\s+)?(?:provid(?:e|es|ed)|suppl(?:y|ies|ied)|handl(?:e|es|ed)|writ(?:e|es|ten)|wrote|creat(?:e|es|ed)|deliver(?:s|ed)?|send(?:s|ing)?|prepar(?:e|es|ed))\b|\b(?:provided|supplied|written|created|sent|prepared)\s+by\b|\b(?:assets|content|copy|images?|photos?|materials?)\s+(?:will come from|provided by|supplied by)\b|\bresponsible for\b/i
     },
     {
       key: "constraints",
@@ -68,7 +68,7 @@
       question: "Are there required platforms, devices, technologies, or other constraints?",
       priority: 6,
       rule: "Looks for named platforms, technologies, devices, compatibility, hosting, and technical requirements.",
-      pattern: /\b(?:must use|built with|using|platform|browser|mobile|desktop|ios|android|wordpress|shopify|react|next\.?js|technology|technical|constraint|compatible|accessibility|cms|hosting|hosted|chrome|safari|firefox|gdpr|wcag|api)\b/i
+      pattern: /\b(?:must use|built with|using|platform|browser|mobile|desktop|ios|android|wordpress|shopify|mailchimp|react|next\.?js|technology|technical|constraint|compatible|accessibility|cms|hosting|hosted|chrome|safari|firefox|gdpr|wcag|api)\b/i
     },
     {
       key: "acceptance",
@@ -77,7 +77,7 @@
       question: "What does a successful result look like, and who will approve it?",
       priority: 7,
       rule: "Looks for acceptance criteria, measurable outcomes, testing requirements, and approval.",
-      pattern: /\b(?:done|definition of done|completion criteria|success(?:ful)? (?:means|looks like|is measured by|criteria)|accept(?:ance|ed)?|approve|approved|sign[- ]?off|deliverable criteria|ready for launch|measur(?:e|ed|able)|pass(?:es|ed)? (?:the )?(?:tests?|testing)|(?:accessibility|automated|user|security|performance|usability)\s+testing|test(?:ing)? criteria|criteria|goal|target|milestone)\b/i
+      pattern: /\b(?:done|definition of done|completion criteria|success(?:ful)? (?:means|looks like|is measured by|criteria)|accept(?:ance|ed)?|approv(?:e|es|ed|al)|sign[- ]?off|deliverable criteria|ready for launch|measur(?:e|ed|able)|pass(?:es|ed)? (?:the )?(?:tests?|testing)|(?:accessibility|automated|user|security|performance|usability)\s+testing|test(?:ing)? criteria|criteria|goal|target|milestone)\b/i
     },
     {
       key: "budget",

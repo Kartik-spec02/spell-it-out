@@ -62,3 +62,16 @@ test("timeline evidence includes the date instead of only its preposition", () =
   assert.equal(timeline.evidence, "by 15 July");
   assert.equal(request.slice(timeline.start, timeline.start + timeline.length), "by 15 July");
 });
+
+test("timeline evidence points to a specific duration, not a generic launch word", () => {
+  const request = "Launch within 5 weeks.";
+  const timeline = analyzeRequest(request, ["timeline"]).find((finding) => finding.status === "confirmed");
+  assert.equal(timeline.evidence, "within 5 weeks");
+});
+
+test("relative deadline wording is unclear rather than a confirmed date", () => {
+  const findings = analyzeRequest("Build a portal and have it ready by the end of next month.", ["deliverables", "timeline"]);
+  const timeline = findings.find((finding) => finding.facetKey === "timeline");
+  assert.equal(timeline.status, "unclear");
+  assert.equal(timeline.evidence, "by the end of next month");
+});
